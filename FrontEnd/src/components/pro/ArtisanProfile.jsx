@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { API_BASE_URL } from '../../config/api';
 import './ArtisanProfile.scss';
 
 export default function ArtisanProfile() {
@@ -10,7 +11,7 @@ export default function ArtisanProfile() {
   useEffect(() => {
     console.log("ID récupéré", id);
     // Récupération des données de l'artisan
-    fetch(`http://localhost/infintime.api/artisan.php?id=${id}`)
+    fetch(`${API_BASE_URL}/artisan.php?id=${id}`)
       .then((res) => res.json())
       .then((data) => {
         if (data.success) {

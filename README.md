@@ -18,7 +18,7 @@ Pour les clients potentiels, un espace où les clients potentiels pourront prend
 
 ## Technologies utilisées
 FrontEnd : React (Vite), HTML, CSS
-BackEnd : Node.js
+BackEnd : PHP
 Base de données : à définir
 
 ## Structure du projet

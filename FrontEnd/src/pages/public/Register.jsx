@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { API_BASE_URL } from '../../config/api';
 import './Register.scss';
 
 function Register() {
@@ -26,7 +27,7 @@ function Register() {
     setError('');
 
     try {
-      const response = await fetch('http://localhost/infintime.api/register.php', {
+      const response = await fetch(`${API_BASE_URL}/register.php`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

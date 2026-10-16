@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { API_BASE_URL } from '../../config/api';
 
 function Login() {
   const [formData, setFormData] = useState({ email: '', password: '' });
@@ -19,7 +20,7 @@ function Login() {
     setError('');
 
     try {
-      const response = await fetch('http://localhost/infintime.api/connexion.php', {
+      const response = await fetch(`${API_BASE_URL}/connexion.php`, {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify(formData),

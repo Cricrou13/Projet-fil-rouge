@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { API_BASE_URL } from '../../config/api';
 import './ProLogin.scss';
 
 export default function ProLogin() {
@@ -19,7 +20,7 @@ export default function ProLogin() {
     setError('');
 
     try {
-      const response = await fetch('http://infintime.api.test/connexion.php', {
+      const response = await fetch(`${API_BASE_URL}/connexion.php`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),

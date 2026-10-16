@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { API_BASE_URL } from '../../config/api';
 import './Auth.scss';
 
 export default function Auth() {
@@ -46,7 +47,7 @@ export default function Auth() {
     setError('');
 
     try {
-      const response = await fetch('http://localhost/infintime.api/connexion.php', {
+      const response = await fetch(`${API_BASE_URL}/connexion.php`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(loginData),
@@ -88,7 +89,7 @@ export default function Auth() {
     setError('');
 
     try {
-      const response = await fetch('http://localhost/infintime.api/inscription.php', {
+      const response = await fetch(`${API_BASE_URL}/register.php`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(registerData),
