@@ -20,7 +20,7 @@ export const mockPrestations = {
     ],
   },
 
-   Informatique: {
+  informatique: {
     categories: ["Site vitrine","Application", "Maintenance", "Devis"],
     prestations: [
       { id: 1, nom: "Création site vitrine", categorie: "Site vitrine", duree: "Sur devis", prix: 300, description: "Site one-page responsive avec formulaire de contact", enLigne: true },

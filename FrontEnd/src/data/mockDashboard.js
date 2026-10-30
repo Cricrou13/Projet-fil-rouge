@@ -44,9 +44,18 @@ export const mockDashboard = {
     notes: [],
   },
 
-  informatique: [
-    { id: 1, day: "Mer 3", client: "Sophie Nguyen", time: "10h-11h" },
-  ],
+  informatique: {
+    stats: {
+      rdvAVenir: 1,
+      chiffreAffaires: "1 200 €",
+      noteClients: "5.0 / 5",
+    },
+    appointments: [
+      { id: 1, heure: "10:00", client: "Sophie Nguyen", telephone: "06 44 55 66 77", prestation: "Création site vitrine", prix: "300 €", statut: "confirme", isNew: true },
+    ],
+    quotes: [],
+    notes: [],
+  },
 
   default: {
     stats: { rdvAVenir: 0, chiffreAffaires: "0 €", noteClients: "—" },

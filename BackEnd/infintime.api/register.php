@@ -34,6 +34,22 @@ if (empty($nom) || empty($prenom) || empty($email) || empty($raw_password)) {
     exit();
 }
 
+// Clés de métier partagées avec FrontEnd/src/data/metiers.js
+$METIERS_AUTORISES = [
+    'coiffure', 'electricite', 'terrassement', 'plomberie', 'peinture',
+    'espaces-verts', 'nettoyage', 'menuiserie', 'informatique', 'maconnerie',
+];
+
+$isArtisan = ($role === 'pro' || $role === 'artisan');
+$metier = trim($data['metier'] ?? '');
+
+// Validé avant l'ouverture de la transaction pour ne jamais l'abandonner ouverte
+if ($isArtisan && !in_array($metier, $METIERS_AUTORISES, true)) {
+    http_response_code(400);
+    echo json_encode(["success" => false, "message" => "Veuillez sélectionner un métier valide."]);
+    exit();
+}
+
 $password = password_hash($raw_password, PASSWORD_BCRYPT);
 $date_creation = date('Y-m-d H:i:s'); // Ajout indispensable pour la BDD
 
@@ -56,16 +72,16 @@ try {
     $userId = $pdo->lastInsertId();
 
     // Insertion Artisans / Client
-    if ($role === 'pro' || $role === 'artisan') {
+    if ($isArtisan) {
         $nom_etablissement = $data['nom_etablissement'] ?? ($prenom . " " . $nom);
         $siret = $data['siret'] ?? '00000000000000';
         $description = $data['description'] ?? '';
-        $adresse_etablissement = $data['adresse_etablissement'] ?? '';
+       $adresse_etablissement = $data['adresse_etablissement'] ?? $data['adresse_facturation'] ?? '';
         $code_postal = $data['code_postal'] ?? '';
         $ville = $data['ville'] ?? '';
 
-        $stmtPro = $pdo->prepare("INSERT INTO Artisans (nom_etablissement, siret, description, adresse_etablissement, code_postal, ville, Id_utilisateur) VALUES (?, ?, ?, ?, ?, ?, ?)");
-        $stmtPro->execute([$nom_etablissement, $siret, $description, $adresse_etablissement, $code_postal, $ville, $userId]);
+        $stmtPro = $pdo->prepare("INSERT INTO Artisans (nom_etablissement, metier, siret, description, adresse_etablissement, code_postal, ville, Id_utilisateur) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+        $stmtPro->execute([$nom_etablissement, $metier, $siret, $description, $adresse_etablissement, $code_postal, $ville, $userId]);
     } else {
         $adresse_facturation = $data['adresse_facturation'] ?? '';
         $code_postal = $data['code_postal'] ?? '';

@@ -6,7 +6,7 @@ import { useAuth } from "../context/AuthContext";
 import "./ProLayout.scss";
 
 export default function ProLayout() {
-  const { proUser, proMetier, logoutPro } = useAuth(); 
+  const { proUser, logoutPro } = useAuth(); 
   const navigate = useNavigate();
 
   // 🔒 PROTECTION : Redirection vers la connexion pro dédiée
@@ -20,7 +20,7 @@ export default function ProLayout() {
     navigate("/pro/connexion", { replace: true });
   };
 
-  const currentMetier = proMetier || proUser?.metier || "default";
+  const currentMetier = proUser?.metier || "default";
   const config = getMetierConfig(currentMetier) || { color: '#007bff', bgLight: '#f8f9fa' };
 
   return (

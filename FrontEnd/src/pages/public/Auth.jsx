@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { API_BASE_URL } from '../../config/api';
+import { METIERS_SELECT } from '../../data/metiers';
 import './Auth.scss';
 
 export default function Auth() {
@@ -22,6 +23,7 @@ export default function Auth() {
     password: '',
     telephone: '',
     role: 'client',
+    metier: '',
     adresse_facturation: '',
     code_postal: '',
     ville: '',
@@ -219,6 +221,22 @@ export default function Auth() {
                 <option value="client">Client</option>
                 <option value="artisan">Artisan</option>
               </select>
+              {registerData.role === 'artisan' && (
+                <select
+                  name="metier"
+                  aria-label="Métier"
+                  value={registerData.metier}
+                  onChange={handleRegisterChange}
+                  required
+                >
+                  <option value="" disabled>Votre métier</option>
+                  {METIERS_SELECT.map((metier) => (
+                    <option key={metier.value} value={metier.value}>
+                      {metier.label}
+                    </option>
+                  ))}
+                </select>
+              )}
               <input
                 type="text"
                 name="adresse_facturation"

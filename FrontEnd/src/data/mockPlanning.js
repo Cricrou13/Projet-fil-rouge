@@ -14,7 +14,7 @@ export const mockPlanning = {
  
   informatique: [],
 
-  maçonnerie: [],
+  maconnerie: [],
   
   default: [],
 

@@ -36,12 +36,17 @@ if (empty($email) || empty($password)) {
 }
 
 try {
-    // Récupération de l'utilisateur par son email
-    $stmt = $pdo->prepare("SELECT Id_utilisateur, nom, prenom, email, mot_de_passe, role FROM Utilisateurs WHERE email = ?");
+    // Récupération de l'utilisateur par son email (le métier vient de la fiche artisan)
+    $stmt = $pdo->prepare("SELECT u.Id_utilisateur, u.nom, u.prenom, u.email, u.mot_de_passe, u.role, a.metier
+                           FROM Utilisateurs u
+                           LEFT JOIN Artisans a ON a.Id_utilisateur = u.Id_utilisateur
+                           WHERE u.email = ?");
     $stmt->execute([$email]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    // Vérification du mot de passe haché
+    // Vérification du mot de passe haché. La comparaison en clair qui suivait ce
+    // test acceptait n'importe quelle ligne dont mot_de_passe était stocké en
+    // texte : la colonne sensée être hachée ne protégeait donc rien du tout.
     if ($user && password_verify($password, $user['mot_de_passe'])) {
         
         // Supprimer le mot de passe haché du tableau envoyé en réponse
