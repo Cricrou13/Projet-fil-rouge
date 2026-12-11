@@ -1,0 +1,16 @@
+# Dépendances (réinstallables, jamais versionnées)
+node_modules/
+BackEnd/vendor/
+
+# Secrets
+.env
+BackEnd/.env
+
+# Fichiers générés
+dist/
+*.log
+
+# Éditeur et système
+.vscode/
+.idea/
+.DS_Store

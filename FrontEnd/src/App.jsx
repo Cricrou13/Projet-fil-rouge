@@ -14,9 +14,7 @@ import Prestations from "./components/pro/PrestationTable";
 import ProLogin from "./pages/pro/ProLogin";
 
 import ContactPro from "./pages/public/ContactPro";
-import Login from "./pages/public/Login";
 import MyAppointments from "./pages/public/MyAppointments";
-import Register from "./pages/public/Register";
 import ArtisanProfile from './components/pro/ArtisanProfile';
 
 import PrivacyPolicy from "./pages/public/PrivacyPolicy";
