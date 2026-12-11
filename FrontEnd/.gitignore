@@ -7,11 +7,16 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Build & dependencies
 node_modules
 dist
 dist-ssr
+/BackEnd/vendor/
+
+# Environment variables
 *.local
 .env
+/BackEnd/.env
 
 # Editor directories and files
 .vscode/*

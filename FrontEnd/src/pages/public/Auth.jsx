@@ -14,7 +14,7 @@ export default function Auth() {
 
   // États pour le formulaire de connexion
   const [loginData, setLoginData] = useState({ email: '', password: '' });
-  
+
   // États pour le formulaire d'inscription
   const [registerData, setRegisterData] = useState({
     nom: '',
@@ -49,7 +49,7 @@ export default function Auth() {
     setError('');
 
     try {
-      const response = await fetch(`${API_BASE_URL}/connexion.php`, {
+      const response = await fetch(`${API_BASE_URL}/index.php?route=login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(loginData),
@@ -78,7 +78,6 @@ export default function Auth() {
       } else {
         setError(data.message || "Identifiants incorrects.");
       }
-
     } catch (err) {
       setError('Erreur de communication avec l’API.');
     }
@@ -91,7 +90,7 @@ export default function Auth() {
     setError('');
 
     try {
-      const response = await fetch(`${API_BASE_URL}/register.php`, {
+      const response = await fetch(`${API_BASE_URL}/index.php?route=register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(registerData),
