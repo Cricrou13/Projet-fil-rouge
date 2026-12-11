@@ -11,7 +11,7 @@ export default function ArtisanProfile() {
   useEffect(() => {
     console.log("ID récupéré", id);
     // Récupération des données de l'artisan
-    fetch(`${API_BASE_URL}/artisan.php?id=${id}`)
+    fetch(`${API_BASE_URL}/index.php?route=artisan&id=${id}`)
       .then((res) => res.json())
       .then((data) => {
         if (data.success) {

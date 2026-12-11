@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { API_BASE_URL } from '../../config/api';
 import './ProLogin.scss';
+import { apiRequest } from '../../config/api';
 
 export default function ProLogin() {
   const [formData, setFormData] = useState({ email: '', password: '' });
@@ -20,30 +21,16 @@ export default function ProLogin() {
     setError('');
 
     try {
-      const response = await fetch(`${API_BASE_URL}/connexion.php`, {
+      const data = await apiRequest('login', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
-      });
+});
 
-      const data = await response.json();
-      console.log("Réponse API connexion PHP", data);
-
-      if (data.success) {
-        if (loginPro) {
-          loginPro(data.user);
-        } else {
-          localStorage.setItem('proUser', JSON.stringify(data.user));
-        }
-        
+        loginPro(data.user);
         navigate('/pro/tableau-de-bord');
-      } else {
-        setError(data.message || 'Identifiants professionnels invalides.');
-      }
-    } catch (err) {
-      console.error(err);
-      setError('Erreur de communication avec le serveur.');
-    }
+      } catch (err) {
+        setError(err.message);
+}
   };
 
   return (

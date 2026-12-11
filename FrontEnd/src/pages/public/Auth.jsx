@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { API_BASE_URL } from '../../config/api';
 import { METIERS_SELECT } from '../../data/metiers';
 import './Auth.scss';
+import { apiRequest } from '../../config/api';
 
 export default function Auth() {
   const { loginClient, loginPro } = useAuth();
@@ -43,46 +44,30 @@ export default function Auth() {
   };
 
   // Soumission de la connexion (UNIQUE DECLARATION)
-  const handleLoginSubmit = async (e) => {
-    e.preventDefault();
-    setMessage('');
-    setError('');
+ const handleLoginSubmit = async (e) => {
+  e.preventDefault();
+  setMessage('');
+  setError('');
 
-    try {
-      const response = await fetch(`${API_BASE_URL}/index.php?route=login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(loginData),
-      });
+  try {
+    const data = await apiRequest('login', {
+      method: 'POST',
+      body: JSON.stringify(loginData),
+    });
 
-      const textData = await response.text();
-      let data;
+    setMessage('Connexion réussie ! Redirection en cours...');
 
-      try {
-        data = JSON.parse(textData);
-      } catch (parseError) {
-        setError("La réponse du serveur est invalide.");
-        return;
-      }
-
-      if (data.success) {
-        setMessage('Connexion réussie ! Redirection en cours...');
-
-        if (data.user.role === 'artisan') {
-          loginPro(data.user);
-          setTimeout(() => navigate('/pro/tableau-de-bord'), 1000);
-        } else {
-          loginClient(data.user);
-          setTimeout(() => navigate('/'), 1000);
-        }
-      } else {
-        setError(data.message || "Identifiants incorrects.");
-      }
-    } catch (err) {
-      setError('Erreur de communication avec l’API.');
+    if (data.user.role === 'artisan') {
+      loginPro(data.user);
+      navigate('/pro/tableau-de-bord');
+    } else {
+      loginClient(data.user);
+      navigate('/mes-rendez-vous');
     }
-  };
-
+  } catch (err) {
+    setError(err.message);
+  }
+};
   // Soumission de l'inscription
   const handleRegisterSubmit = async (e) => {
     e.preventDefault();
@@ -90,26 +75,19 @@ export default function Auth() {
     setError('');
 
     try {
-      const response = await fetch(`${API_BASE_URL}/index.php?route=register`, {
+      await apiRequest('register', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(registerData),
       });
 
-      const data = await response.json();
-
-      if (data.success) {
-        setMessage('Inscription réussie ! Vous pouvez vous connecter.');
-        setTimeout(() => {
-          setActiveTab('login');
-          setMessage('');
+      setMessage('Inscription réussie ! Vous pouvez vous connecter.');
+      setTimeout(() => {
+      setActiveTab('login');
+      setMessage('');
         }, 1500);
-      } else {
-        setError(data.message || "Erreur lors de l'inscription.");
-      }
-    } catch (err) {
-      setError('Erreur de communication avec l’API.');
-    }
+      } catch (err) {
+        setError(err.message);
+}
   };
 
   return (

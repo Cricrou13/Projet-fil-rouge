@@ -27,7 +27,7 @@ function Register() {
     setError('');
 
     try {
-      const response = await fetch(`${API_BASE_URL}/register.php`, {
+      const response = await fetch(`${API_BASE_URL}/index.php? route=register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
