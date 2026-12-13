@@ -1,48 +1,83 @@
-INFINTIME
+# InfinTime
 
-## Description
+Plateforme de gestion de rendez-vous pour entrepreneurs et artisans :
+l'artisan pilote son agenda et ses prestations, le client cherche un
+artisan et prend rendez-vous.
 
-Le projet en cours de construction est une plateforme visant essentiellement les entrepreneurs (quels qu'ils soient), à pouvoir consulter leur agenda de RDV à prendre ou pris, prendre des notes pour ne rien oublier, et d'autres fonctionnalités.
+Projet fil rouge de formation développeur web et web mobile.
+Contraintes techniques : PHP en programmation orientée objet,
+architecture MVC.
 
-Pour les clients potentiels, un espace où les clients potentiels pourront prendre RDV pour d'éventuels travaux, ou demande de devis.
+## Technologies
 
-## Fonctionnalités
-
- Inscription / connexion utilisateur (entrepreneur)
- Espace entrepreneur : agenda des RDV (à venir / passés)
- Gestion des créneaux de disponibilité
- Prise de RDV côté client (sans compte ou avec compte)
- Prise de notes liées à un RDV
- Formulaire de contact / demande de devis
- Affichage des données (dashboard entrepreneur)
-
-## Technologies utilisées
-FrontEnd : React (Vite), HTML, CSS
-BackEnd : PHP
-Base de données : à définir
+- Front-end : React (Vite), SCSS, React Router
+- Back-end : PHP, architecture MVC maison (routeur, contrôleurs, modèles)
+- Base de données : MySQL, accès PDO avec requêtes préparées
 
 ## Structure du projet
-projet-fil-rouge/
-├── BackEnd/
-└── FrontEnd/
-Installation
 
-## Pour tester le projet en local :
+    BackEnd/
+    ├── public/index.php        point d'entrée unique, le routeur
+    └── src/
+        ├── Config/             connexion à la base de données
+        ├── Controllers/        reçoit la requête, renvoie la réponse JSON
+        └── Models/             requêtes SQL
+    FrontEnd/
+    └── src/
+        ├── pages/              écrans publics et espace pro
+        ├── components/         composants réutilisables
+        └── config/api.js       point d'entrée unique des appels API
 
-Cloner le dépôt
-bash
-   git clone <url-du-depot>
+## Installation
 
-## Installer et lancer le FrontEnd
-bash
-   cd FrontEnd
-   npm install
-   npm run dev
-## Installer et lancer le BackEnd
-bash
-   cd BackEnd
-   npm install
-   npm start
-Statut
+Prérequis : Laragon (pour MySQL), PHP 8.1+, Composer, Node.js.
 
-Projet en cours de développement dans le cadre d'une formation développeur web (projet fil rouge).
+1. Cloner le dépôt et se placer sur la branche de travail :
+
+       git clone https://github.com/Cricrou13/Projet-fil-rouge.git
+       cd Projet-fil-rouge
+       git checkout Developpement
+
+2. Installer les dépendances du back-end :
+
+       cd BackEnd
+       composer install
+
+3. Créer le fichier BackEnd/.env avec les accès à la base :
+
+       DATABASE_HOST=127.0.0.1
+       DATABASE_PORT=3306
+       DATABASE_NAME=infintime
+       DATABASE_USERNAME=root
+       DATABASE_PASSWORD=
+
+4. Installer les dépendances du front-end :
+
+       cd ../FrontEnd
+       npm install
+
+## Base de données
+
+Démarrer MySQL depuis Laragon, puis créer la base `infintime`
+dans HeidiSQL. Les identifiants de connexion sont à renseigner
+dans `BackEnd/.env` (voir l'étape 3 de l'installation).
+
+## Lancement en local
+
+Terminal 1, le back-end :
+
+    cd BackEnd
+    php -S localhost:8000 -t public
+
+Terminal 2, le front-end :
+
+    cd FrontEnd
+    npm run dev
+
+L'application est alors accessible sur http://localhost:5173,
+et l'API répond sur http://localhost:8000.
+
+## État du projet
+
+En cours de développement. Inscription et connexion fonctionnelles,
+le reste des fonctionnalités est branché progressivement sur l'API.

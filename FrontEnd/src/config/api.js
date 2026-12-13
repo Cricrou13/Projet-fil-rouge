@@ -1,5 +1,5 @@
 // Adresse de base de l'API PHP (le dossier public du back-end).
-export const API_BASE_URL = "http://localhost/projet%20fil%20rouge/BackEnd/public";
+export const API_BASE_URL = "http://localhost:8000";
 
 // Point d'entrée unique pour tous les appels à l'API.
 // route : le nom de la route côté PHP, ex. "login", "register"
