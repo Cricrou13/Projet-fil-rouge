@@ -34,7 +34,8 @@ CREATE TABLE IF NOT EXISTS `utilisateurs` (
   `date_creation` datetime NOT NULL,
   `role` varchar(50) NOT NULL,
   PRIMARY KEY (`Id_utilisateur`),
-  UNIQUE KEY `email` (`email`)
+  UNIQUE KEY `email` (`email`),
+  CONSTRAINT `chk_utilisateurs_role` CHECK (`role` IN ('client', 'artisan'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- ------------------------------------------------------------
@@ -171,12 +172,15 @@ CREATE TABLE IF NOT EXISTS `devis` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- ------------------------------------------------------------
--- Déclencheurs d'exclusivité : un compte qui a déjà une fiche
--- artisan ne peut pas aussi avoir une fiche client.
+-- Déclencheurs d'exclusivité et de cohérence du rôle :
+-- un compte ne peut pas être à la fois client et artisan,
+-- et sa fiche doit correspondre à son rôle.
 -- DROP IF EXISTS rend le fichier rejouable sans erreur.
 -- ------------------------------------------------------------
 DROP TRIGGER IF EXISTS `client_exclusivite_insert`;
 DROP TRIGGER IF EXISTS `client_exclusivite_update`;
+DROP TRIGGER IF EXISTS `artisan_exclusivite_insert`;
+DROP TRIGGER IF EXISTS `artisan_exclusivite_update`;
 
 DELIMITER //
 CREATE TRIGGER `client_exclusivite_insert` BEFORE INSERT ON `client`
@@ -186,6 +190,10 @@ BEGIN
     SIGNAL SQLSTATE '45000'
       SET MESSAGE_TEXT = 'Ce compte a deja une fiche artisan : il ne peut pas aussi etre client.';
   END IF;
+  IF (SELECT `role` FROM `utilisateurs` WHERE `Id_utilisateur` = NEW.`Id_utilisateur`) <> 'client' THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Le role du compte ne correspond pas a une fiche client.';
+  END IF;
 END//
 
 CREATE TRIGGER `client_exclusivite_update` BEFORE UPDATE ON `client`
@@ -194,6 +202,36 @@ BEGIN
   IF (SELECT COUNT(*) FROM `artisans` WHERE `Id_utilisateur` = NEW.`Id_utilisateur`) > 0 THEN
     SIGNAL SQLSTATE '45000'
       SET MESSAGE_TEXT = 'Ce compte a deja une fiche artisan : il ne peut pas aussi etre client.';
+  END IF;
+  IF (SELECT `role` FROM `utilisateurs` WHERE `Id_utilisateur` = NEW.`Id_utilisateur`) <> 'client' THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Le role du compte ne correspond pas a une fiche client.';
+  END IF;
+END//
+
+CREATE TRIGGER `artisan_exclusivite_insert` BEFORE INSERT ON `artisans`
+FOR EACH ROW
+BEGIN
+  IF (SELECT COUNT(*) FROM `client` WHERE `Id_utilisateur` = NEW.`Id_utilisateur`) > 0 THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Ce compte a deja une fiche client : il ne peut pas aussi etre artisan.';
+  END IF;
+  IF (SELECT `role` FROM `utilisateurs` WHERE `Id_utilisateur` = NEW.`Id_utilisateur`) <> 'artisan' THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Le role du compte ne correspond pas a une fiche artisan.';
+  END IF;
+END//
+
+CREATE TRIGGER `artisan_exclusivite_update` BEFORE UPDATE ON `artisans`
+FOR EACH ROW
+BEGIN
+  IF (SELECT COUNT(*) FROM `client` WHERE `Id_utilisateur` = NEW.`Id_utilisateur`) > 0 THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Ce compte a deja une fiche client : il ne peut pas aussi etre artisan.';
+  END IF;
+  IF (SELECT `role` FROM `utilisateurs` WHERE `Id_utilisateur` = NEW.`Id_utilisateur`) <> 'artisan' THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Le role du compte ne correspond pas a une fiche artisan.';
   END IF;
 END//
 DELIMITER ;
