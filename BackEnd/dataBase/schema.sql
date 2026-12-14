@@ -101,14 +101,15 @@ CREATE TABLE IF NOT EXISTS `prestations` (
 CREATE TABLE IF NOT EXISTS `disponibilites` (
   `id_disponibilite` int NOT NULL AUTO_INCREMENT,
   `jour_semaine` int NOT NULL,
-  `date_specifique` date NOT NULL,
   `heure_debut` time NOT NULL,
   `heure_fin` time NOT NULL,
   `id_artisan` int NOT NULL,
   PRIMARY KEY (`id_disponibilite`),
   KEY `id_artisan` (`id_artisan`),
   CONSTRAINT `disponibilites_ibfk_1` FOREIGN KEY (`id_artisan`)
-    REFERENCES `artisans` (`id_artisan`)
+    REFERENCES `artisans` (`id_artisan`),
+  CONSTRAINT `chk_dispo_jour` CHECK (`jour_semaine` BETWEEN 1 AND 7),
+  CONSTRAINT `chk_dispo_horaires` CHECK (`heure_fin` > `heure_debut`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- ------------------------------------------------------------
