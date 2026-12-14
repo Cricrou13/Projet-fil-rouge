@@ -18,15 +18,15 @@ Les deux fiches sont mutuellement exclusives : un compte est soit client,
 ARTISAN
 Fiche professionnelle d'un utilisateur artisan : établissement, métier,
 SIRET, description et adresse.
-Un artisan propose une ou plusieurs PRESTATIONS (1,N).
-Un artisan déclare plusieurs DISPONIBILITÉS (0,N).
-Un artisan reçoit plusieurs RENDEZ-VOUS (0,N).
-Un artisan reçoit plusieurs DEMANDES DE DEVIS (0,N).
+Un artisan propose zéro ou plusieurs PRESTATIONS (0,N) : un artisan fraîchement inscrit peut ne pas encore avoir de prestation au catalogue.
+Un artisan déclare zéro ou plusieurs DISPONIBILITÉS (0,N).
+Un artisan reçoit zéro ou plusieurs RENDEZ-VOUS (0,N).
+Un artisan reçoit zéro ou plusieurs DEMANDES DE DEVIS (0,N).
 
 CLIENT
 Fiche d'un utilisateur client : adresse de facturation.
-Un client prend plusieurs RENDEZ-VOUS (0,N).
-Un client demande plusieurs DEVIS (0,N).
+Un client prend zéro ou plusieurs RENDEZ-VOUS (0,N).
+Un client demande zéro ou plusieurs DEVIS (0,N).
 
 PRESTATION
 Service proposé par un artisan : libellé, description, tarif, durée estimée
@@ -51,36 +51,49 @@ Demande de devis d'un client auprès d'un artisan : date de la demande,
 description, montant proposé et statut.
 
 MLD — tables
+
 Le # marque une clé étrangère. La clé primaire est le premier attribut,
 sauf pour concerner où elle est composée des deux clés étrangères.
+
 utilisateurs (Id_utilisateur, nom, prenom, email UNIQUE,
   mot_de_passe, telephone, date_creation, role)
 Contrainte : role ∈ {client, artisan}.
+
 artisans (id_artisan, nom_etablissement, metier, siret, description,
   adresse_etablissement, code_postal, ville, #Id_utilisateur UNIQUE,
   date_creation)
+
 client (id_client, adresse_facturation, code_postal, ville,
   #Id_utilisateur UNIQUE)
+
 prestations (id_prestation, libelle, description, tarif,
   duree_estimee, actif, #id_artisan)
+
 disponibilites (id_disponibilite, jour_semaine, heure_debut,
   heure_fin, #id_artisan)
 Contraintes : jour_semaine entre 1 et 7, heure_fin > heure_debut.
+
 rendez_vous (id_rdv, date_heure_debut, date_heure_fin, statut,
   remarque, #id_artisan, #id_client)
+
 concerner (#id_prestation, #id_rdv, prix_applique)
 devis (id_devis, date_demande, description_demande,
   montant_propose, statut, #id_artisan, #id_client)
+
 Règles de gestion garanties par la base
 Unicité de l'email : deux comptes ne peuvent pas partager le même
    email (clé unique).
+
 Une seule fiche par compte : la clé unique sur Id_utilisateur dans
    artisans et client interdit les fiches en double.
+
 Exclusivité client/artisan : quatre déclencheurs (insertion et mise à
    jour, des deux côtés) interdisent d'avoir les deux fiches et vérifient
    que la fiche correspond au rôle du compte.
+
 Prix figé : concerner.prix_applique conserve le prix de la
    prestation au moment de la réservation, même si le tarif du catalogue
    change ensuite.
+
 Disponibilités cohérentes : jour de semaine valide et heure de fin
    postérieure à l'heure de début, par contraintes CHECK.
