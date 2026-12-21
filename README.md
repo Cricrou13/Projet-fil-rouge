@@ -58,9 +58,28 @@ Prérequis : Laragon (pour MySQL), PHP 8.1+, Composer, Node.js.
 
 ## Base de données
 
-Démarrer MySQL depuis Laragon, puis créer la base `infintime`
-dans HeidiSQL. Les identifiants de connexion sont à renseigner
+Démarrer MySQL depuis Laragon. La base se recrée depuis zéro
+avec deux fichiers versionnés, à exécuter dans cet ordre
+dans HeidiSQL (Fichier > Exécuter un fichier SQL) :
+
+1. `BackEnd/dataBase/schema.sql` : crée la base `infintime`,
+   ses 8 tables, ses contraintes et ses déclencheurs
+   d'exclusivité client/artisan. Aucune donnée.
+2. `BackEnd/dataBase/seed.sql` : remplit la base avec des
+   données de démonstration fictives (un artisan, un client,
+   des prestations, des disponibilités, un rendez-vous et
+   une demande de devis). Le fichier est rejouable :
+   l'exécuter plusieurs fois ne crée pas de doublons.
+
+Comptes de démonstration créés par `seed.sql`
+(mot de passe : `Demo1234!`) :
+
+- artisan : `demo.artisan@infintime.test`
+- client : `demo.client@infintime.test`
+
+Les identifiants de connexion à MySQL sont à renseigner
 dans `BackEnd/.env` (voir l'étape 3 de l'installation).
+Le fichier `.env` n'est jamais versionné.
 
 ## Lancement en local
 
