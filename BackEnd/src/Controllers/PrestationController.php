@@ -14,6 +14,8 @@ class PrestationController
     public function __construct()
     {
         $this->prestationModel = new PrestationModel();
+        $artisanController = new ArtisanController();
+
     }
 
     /**

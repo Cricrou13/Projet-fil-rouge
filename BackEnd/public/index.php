@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use App\Controllers\AuthController;
 use App\Controllers\PrestationController;
+use App\Controllers\ArtisanController;
+
 use Dotenv\Dotenv;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
@@ -37,11 +39,14 @@ if ($route === '') {
 
 $authController = new AuthController();
 $prestationController = new PrestationController();
+$artisanController = new ArtisanController();
 
 match ($route) {
     'login' => $authController->login(),
     'register' => $authController->register(),
-     'prestations' => $prestationController->listByArtisan(),
+    'prestations' => $prestationController->listByArtisan(),
+    'artisans' => $artisanController->list(),
+
     default => (function () {
 
         http_response_code(404);
